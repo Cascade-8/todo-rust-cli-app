@@ -6,7 +6,7 @@ use serde::{Serialize, Deserialize};
 
 #[derive(Debug, Serialize, Deserialize)]
 pub struct Todo {
-  pub id: usize,
+  id: usize,
   pub(crate) text: String,
   pub(crate) status: Status,
   pub(crate) priority: Priority,
@@ -41,6 +41,9 @@ impl Todo {
       created_at: timestamp,
       log,
     }
+  }
+  pub fn id(&self) -> usize {
+    self.id
   }
   fn log_change(&mut self, change: LogEntryType) {
     let timestamp = Local::now();
@@ -82,8 +85,9 @@ impl Todo {
       self.text
     );
   }
-  pub fn show_log(&self) {
-    println!("Log for #{}:", self.id);
+  pub fn show_logs(&self) {
+    println!();
+    self.display();
 
     for entry in &self.log {
       match &entry.change {
